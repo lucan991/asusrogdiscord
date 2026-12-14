@@ -1,0 +1,629 @@
+
+/**
+ * @name ASUS ROG - Republic of Gamers
+ * @author lucan991 (based on ungiglio)
+ * @version 1.0.0
+ * @source https://github.com/lucan991/asusrogdiscord/
+ * @website https://lucan991.github.io/asusrogdiscord/
+ * @description ASUS ROG Black Carbon & Crimson Neon theme for Discord Phoenix / Sunbird.
+ * @image assets/rog-wallpaper.jpg
+ * @resolution 100%
+ */
+
+/* ==================================================
+   ASUS ROG — NATIVE SUNBIRD EDITION
+   Black Carbon & Crimson Neon
+   ================================================== */
+
+
+/* ==================================================
+   01. WALLPAPER
+   ================================================== */
+
+@shader background {
+    @fragment
+    fn main(@builtin(position) pos: vec4f) -> @location(0) vec4f {
+        let uv = sunbird_cover(pos.xy);
+        let wallpaper = sunbird_image(uv);
+        return vec4f(wallpaper.rgb, 1.0);
+    }
+}
+
+
+/* ==================================================
+   02. GLOBAL COLOR PALETTE
+   ================================================== */
+
+:root,
+.theme-dark {
+
+    --rog-black: #050505;
+    --rog-carbon: #08080a;
+    --rog-carbon-light: #0c0c0e;
+    --rog-metallic: #181012;
+
+    --rog-red: #ff0028;
+    --rog-red-bright: #ff1a3c;
+    --rog-red-hover: #ff3045;
+    --rog-red-dark: #b0001c;
+    --rog-red-muted: #65000c;
+
+    --rog-text: #f5f5f5;
+    --rog-text-secondary: #c8bfc2;
+    --rog-text-muted: #999399;
+
+    --background-base-lowest: #00000000;
+    --background-base-lower: #08080ae0;
+    --background-base-low: #08080af0;
+
+    --background-primary: #08080af0;
+    --background-secondary: #08080ae0;
+    --background-secondary-alt: #18060ce8;
+    --background-tertiary: #040406e8;
+
+    --background-floating: #0c080af5;
+    --background-accent: #65000c;
+
+    --background-modifier-hover: #ff00281a;
+    --background-modifier-selected: #ff002840;
+    --background-modifier-active: #ff002850;
+
+    --brand-500: #ff0028;
+    --brand-560: #d90022;
+    --brand-600: #b0001c;
+
+    --brand-experiment: #ff0028;
+    --brand-experiment-560: #d90022;
+    --brand-experiment-600: #b0001c;
+
+    --text-normal: #f5f5f5;
+    --text-primary: #f5f5f5;
+    --text-secondary: #c8bfc2;
+    --text-muted: #999399;
+    --text-link: #ff3045;
+
+    --header-primary: #ffffff;
+    --header-secondary: #c8bfc2;
+
+    --interactive-normal: #c8bfc2;
+    --interactive-hover: #ff3045;
+    --interactive-active: #ffffff;
+    --interactive-muted: #777078;
+
+    --channels-default: #ff3045;
+    --channel-icon: #ff0028;
+    --channeltextarea-background: #18060c;
+
+    --border-subtle: #65000c80;
+    --border-normal: #ff002840;
+    --border-strong: #ff002880;
+
+    --status-positive: #23a559;
+    --status-warning: #f0b232;
+    --status-danger: #ff0028;
+}
+
+
+/* ==================================================
+   03. MAIN WORKSPACE
+   ================================================== */
+
+#workspace {
+    background: #00000000;
+}
+
+#app-body {
+    background: #00000000;
+    padding: 6px;
+}
+
+
+
+/* ==================================================
+   05. SERVER RAIL
+   ================================================== */
+
+#rail-nav {
+    background: #040406e0;
+    border: 1px solid #ff002840;
+    border-radius: 8px;
+    margin-right: 10px;
+}
+
+#rail {
+    background: #00000000;
+}
+
+#rail-list {
+    background: #00000000;
+}
+
+#rail-nav #guild {
+    border-radius: 8px;
+}
+
+#rail-nav #guild:hover {
+    background: #ff00282b;
+}
+
+#rail-nav #folder {
+    border-radius: 8px;
+}
+
+#rail-nav #folder:hover {
+    background: #ff00282b;
+}
+
+
+/* ==================================================
+   06. HOME BUTTON
+   ================================================== */
+
+#rail-nav #home {
+    background: #18060c;
+    border: 1px solid #ff002880;
+    border-radius: 10px;
+}
+
+#rail-nav #home:hover {
+    background: #65000c;
+    border-color: #ff0028;
+}
+
+#home-face::icon {
+    color: #ff0028;
+}
+
+#rail-add::icon {
+    color: #ff0028;
+}
+
+#rail-discover::icon {
+    color: #ff0028;
+}
+
+
+/* ==================================================
+   07. CHANNEL SIDEBAR
+   ================================================== */
+
+#sidebar-nav {
+    background: #08080ae0;
+    border: 1px solid #ff002850;
+    border-radius: 8px;
+    margin-right: 10px;
+}
+
+#sidebar-nav #channels {
+    background: #00000000;
+}
+
+#channel-list-drop {
+    background: #00000000;
+}
+
+#channel-list-box {
+    background: #00000000;
+}
+
+#channels-heading {
+    color: #ff0028;
+    font-weight: 700;
+}
+
+
+/* ==================================================
+   08. SERVER HEADER
+   ================================================== */
+
+#guild-header {
+    background: #18060ce0;
+    border-bottom: 1px solid #ff002866;
+    border-radius: 8px;
+}
+
+#guild-header:hover {
+    background: #350810;
+}
+
+#guild-header::text {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+#guild-header::icon {
+    color: #ff0028;
+}
+
+
+/* ==================================================
+   09. CHANNEL ROWS
+   ================================================== */
+
+#sidebar-nav #ch {
+    border-radius: 5px;
+    background-tint: #ff3045;
+}
+
+#sidebar-nav #ch::text {
+    color: #ff3045;
+}
+
+#sidebar-nav #ch-icon {
+    color: #ff0028;
+}
+
+#sidebar-nav #ch-icon::icon {
+    color: #ff0028;
+}
+
+#sidebar-nav #ch:hover {
+    background: #ff002830;
+    color: #ffffff;
+}
+
+
+/* ==================================================
+   10. DIRECT MESSAGES
+   ================================================== */
+
+#dm-list-box {
+    background: #00000000;
+}
+
+#dm-list {
+    background: #00000000;
+}
+
+#dm-list #dm {
+    border-radius: 6px;
+    background-tint: #ff3045;
+}
+
+#dm-list #dm:hover {
+    background: #ff002830;
+}
+
+#dm-list #dm-name-box::text {
+    color: #e5dce0;
+}
+
+#dm-header {
+    background: #18060ce0;
+    border-bottom: 1px solid #ff002850;
+}
+
+
+/* ==================================================
+   11. ACCOUNT PANEL
+   ================================================== */
+
+#user-panels-host {
+    background: #00000000;
+    margin: 0px;
+    padding: 0px;
+}
+
+#user-panels {
+    background: #18060cf5;
+    border: 1px solid #ff002880;
+    border-radius: 8px;
+    margin: 0px;
+    padding: 0px;
+}
+
+#user-panels:hover {
+    border-color: #ff0028;
+}
+
+#account-row {
+    background: #18060cf5;
+    border-radius: 8px;
+    padding: 4px;
+}
+
+#account-row:hover {
+    background: #25080e;
+}
+
+#account-row::text {
+    color: #f5f5f5;
+}
+
+#account-row::icon {
+    color: #ff3045;
+}
+
+#account-trigger {
+    border-radius: 6px;
+}
+
+#account-trigger:hover {
+    background: #ff002820;
+}
+
+/* ==================================================
+   12. MAIN CHAT PANEL
+   ================================================== */
+
+#chat-pane {
+    background: #08080af0;
+    border: 1px solid #ff002840;
+    border-radius: 8px;
+}
+
+#chat-messages-section {
+    background: #00000000;
+}
+
+#chat-messages {
+    background: #00000000;
+}
+
+#chat-rows {
+    background: #00000000;
+}
+
+
+/* ==================================================
+   13. CHAT HEADER
+   ================================================== */
+
+#channel-header {
+    background: #10080ce8;
+    border-bottom: 1px solid #ff002866;
+    border-radius: 8px;
+}
+
+#channel-header-title {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+#channel-header-title::text {
+    color: #ffffff;
+}
+
+#channel-header-type::icon {
+    color: #ff0028;
+}
+
+#channel-header-topic::text {
+    color: #b8adb2;
+}
+
+#channel-header::icon {
+    color: #ff3045;
+}
+
+
+/* ==================================================
+   14. MESSAGE ROWS
+   ================================================== */
+
+#chat-item {
+    border-radius: 5px;
+}
+
+#chat-item:hover {
+    background: #ff002812;
+}
+
+#chat-item #msg {
+    background-tint: #ff3045;
+}
+
+#message-time-text::text {
+    color: #999399;
+}
+
+
+/* ==================================================
+   15. MESSAGE COMPOSER
+   ================================================== */
+
+#composer-area {
+    background: #00000000;
+    padding: 6px;
+}
+
+#composer-backing {
+    background: #18060cf5;
+    border: 1px solid #ff0028;
+    border-radius: 8px;
+}
+
+#composer-backing:hover {
+    border-color: #ff3045;
+}
+
+#composer-field {
+    color: #f5f5f5;
+}
+
+#composer-scroller {
+    background: #00000000;
+}
+
+#composer-area::icon {
+    color: #ff3045;
+}
+
+
+/* ==================================================
+   16. MEMBER LIST
+   ================================================== */
+
+#member-list-aside {
+    background: #08080aed;
+    border: 1px solid #ff002840;
+    border-radius: 8px;
+    margin-left: 10px;
+}
+
+#member-list {
+    background: #00000000;
+}
+
+#member-list-heading {
+    color: #ff0028;
+    font-weight: 700;
+}
+
+#member-list-heading::text {
+    color: #ff0028;
+    font-weight: 700;
+}
+
+#member-list #member {
+    border-radius: 6px;
+}
+
+#member-list #member:hover {
+    background: #ff002820;
+}
+
+#member-activity {
+    background: #10080c;
+    border: 1px solid #65000c80;
+    border-radius: 8px;
+}
+
+
+/* ==================================================
+   17. FRIENDS PAGE
+   ================================================== */
+
+#friends-main {
+    background: #08080af0;
+    border: 1px solid #ff002840;
+    border-radius: 8px;
+}
+
+#friends-header {
+    background: #10080ce8;
+    border-bottom: 1px solid #ff002850;
+}
+
+#friends-tab-panel {
+    background: #00000000;
+}
+
+#friends-list {
+    background: #00000000;
+}
+
+#friends-list #friend {
+    border-radius: 6px;
+}
+
+#friends-list #friend:hover {
+    background: #ff002820;
+}
+
+
+/* ==================================================
+   18. SEARCH RESULTS
+   ================================================== */
+
+#search-results-panel {
+    background: #08080af5;
+    border: 1px solid #ff002840;
+    border-radius: 8px;
+    margin-left: 10px;
+}
+
+#search-results {
+    background: #00000000;
+}
+
+#sr-item {
+    border-radius: 6px;
+}
+
+#sr-item:hover {
+    background: #ff002820;
+}
+
+
+/* ==================================================
+   19. PROFILE POPOUTS
+   ================================================== */
+
+#profile-popout {
+    background: #0c080af5;
+    border: 1px solid #ff002880;
+    border-radius: 10px;
+}
+
+#profile-modal {
+    background: #08080af5;
+    border: 1px solid #ff002880;
+    border-radius: 10px;
+}
+
+#profile-message-input {
+    background: #18060c;
+    border: 1px solid #ff002866;
+    border-radius: 6px;
+}
+
+#member-activity-popout {
+    background: #0c080af5;
+    border: 1px solid #ff002880;
+    border-radius: 8px;
+}
+
+
+/* ==================================================
+   20. USER SETTINGS
+   ================================================== */
+
+#user-settings-sidebar-landmark {
+    background: #08080af5;
+    border-right: 1px solid #ff002840;
+}
+
+#user-settings-sidebar {
+    background: #00000000;
+}
+
+#user-settings-content {
+    background: #08080af5;
+}
+
+#user-settings-search {
+    background: #10080c;
+    border: 1px solid #ff002850;
+    border-radius: 6px;
+}
+
+#settings-side-heading {
+    color: #ff0028;
+    font-weight: 700;
+}
+
+#settings-side-heading::text {
+    color: #ff0028;
+}
+
+#user-settings-sidebar #row {
+    border-radius: 5px;
+    background-tint: #ff3045;
+}
+
+#user-settings-sidebar #row:hover {
+    background: #ff002820;
+}
+
+/* ==================================================
+   21. CHANNEL & SERVER SETTINGS
+   ================================================== */
+
+#workspace #layer {
+    background: #08080ad9;
+}
+
+/* ==================================================
+   END — ASUS ROG REPUBLIC OF GAMERS
+   ================================================== */
