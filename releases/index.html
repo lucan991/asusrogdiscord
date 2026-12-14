@@ -1,497 +1,219 @@
-<!DOCTYPE html>
-<html lang="en" prefix="og: https://ogp.me/ns#">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Releases - Lande della Discordia</title>
-    <link href="https://fonts.googleapis.com/css2?family=Pirata+One&display=swap" rel="stylesheet">
-    <link rel="apple-touch-icon" sizes="180x180" href="https://i.imgur.com/2R9lIOQ.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="https://i.imgur.com/rQ8Jokf.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="https://i.imgur.com/fEjuDm7.png">
-    <link rel="mask-icon" href="https://i.imgur.com/qdDn97I.png" color="#b266ff">
-    <meta name="msapplication-TileColor" content="#9f00a7">
-    <meta name="theme-color" content="#ffffff">
-    <meta property="og:title" content="Releases" />
-    <meta property="og:description" content="Releases page for @ungiglio Discordia project" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://ungiglio.github.io/DiscordDiscordia/releases/" />
-    <meta property="og:image" content="https://i.imgur.com/mbe3YLR.png" />
-    <meta property="og:site_name" content="Discordia" />
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Download | ASUS ROG Discord Theme</title>
+    <meta name="theme-color" content="#050505" />
+    <meta
+      name="description"
+      content="Black Carbon and Crimson Neon Discord themes for Vencord, BetterDiscord and Phoenix/Sunbird."
+    />
+    <link rel="icon" href="../awkglass/assets/rog-logo.png" />
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-            color: #dcddde;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-            background-color: #36393f;
-        }
-
-        header {
-            background-color: #2f3136;
-            color: white;
-            text-align: center;
-            padding: 1rem;
-            border-radius: 8px;
-        }
-
-        h1 {
-            margin-bottom: 0;
-            font-family: 'Pirata One', cursive;
-            font-size: 2.5em;
-        }
-
-        .version-section {
-            background-color: #2f3136;
-            padding: 20px;
-            margin: 20px 0;
-            border-radius: 8px;
-        }
-
-        .version-title {
-            color: #b266ff;
-            border-bottom: 1px solid #b266ff;
-            padding-bottom: 5px;
-        }
-
-        .changelog-list {
-            list-style-type: none;
-            padding-left: 0;
-        }
-
-        .changelog-list li {
-            margin-bottom: 10px;
-        }
-
-        .changelog-type {
-            font-weight: bold;
-            color: #7289da;
-        }
-
-        .beta {
-            background-color: #4a412a;
-        }
-
-        .beta .version-title {
-            color: #ffd700;
-            border-bottom-color: #ffd700;
-        }
-
-        .bl {
-            background-color: #2f3136;
-        }
-
-        .bl .version-title {
-            color: #2d40cb;
-            border-bottom-color: #2d40cb;
-        }
-
-        .hw {
-            background-color: #2f3136;
-        }
-
-        .hw .version-title {
-            color: #cb792d;
-            border-bottom-color: #cb7f2d;
-        }
-
-        .discontinued {
-            background-color: #4a302a;
-        }
-
-        .discontinued .version-title {
-            color: #ff1100;
-            border-bottom-color: #ff1100;
-        }
-
-        warningtext {
-            color: #ffd700;
-        }
-
-        .button {
-            display: inline-block;
-            background-color: #7289da;
-            color: white;
-            padding: 10px 20px;
-            text-decoration: none;
-            border-radius: 8px;
-            transition: background-color 0.3s;
-        }
-
-        .discontinuedbutton {
-            display: inline-block;
-            background-color: #7d91daa6;
-            color: white;
-            padding: 10px 20px;
-            text-decoration: none;
-            border-radius: 8px;
-            transition: background-color 0.3s;
-            pointer-events: none;
-        }
-
-        .button:hover {
-            background-color: #5b6eae;
-        }
-
-        /* styles for navigation */
-        nav {
-            background-color: #2f3136;
-            padding: 10px;
-            margin-top: 5px;
-            border-radius: 8px;
-            text-align: center;
-        }
-
-        nav a {
-            color: #dcddde;
-            text-decoration: none;
-            padding: 5px 10px;
-            margin: 0 5px;
-            border-radius: 3px;
-            transition: background-color 0.3s;
-        }
-
-        nav a:hover {
-            background-color: #b266ff;
-            color: white;
-        }
-
-        nav a.active {
-            background-color: #7289da;
-            color: white;
-        }
-
-        li a {
-            color: #00A6F6;
-        }
-
-        /*collapsible*/
-        .collapsible {
-            background-color: #2f3136;
-            color: white;
-            cursor: pointer;
-            padding: 18px;
-            width: 100%;
-            border-radius: 8px;
-            text-align: left;
-            outline: none;
-            font-size: 15px;
-        }
-
-        .activec,
-        .collapsible:hover {
-            background-color: #2f3136a1;
-        }
-
-        .collapsible:after {
-            content: '\002B';
-            color: white;
-            font-weight: bold;
-            float: right;
-            margin-left: 5px;
-        }
-
-        .activec:after {
-            content: "\2212";
-        }
-
-        .content {
-            padding: 0 18px;
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.2s ease-out;
-        }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0 auto;
+        max-width: 1000px;
+        padding: 24px;
+        color: #eee;
+        background: #050505;
+        font:
+          16px/1.65 Arial,
+          sans-serif;
+      }
+      header,
+      nav,
+      section {
+        background: #0c0c0e;
+        border: 1px solid #65000c;
+        border-radius: 8px;
+        padding: 24px;
+        margin: 12px 0;
+      }
+      header {
+        text-align: center;
+        background: linear-gradient(120deg, #08080a, #250810);
+      }
+      header img {
+        width: 100px;
+        max-height: 80px;
+        object-fit: contain;
+      }
+      h1,
+      h2,
+      h3 {
+        line-height: 1.2;
+      }
+      h1 {
+        font-size: clamp(24px, 5vw, 40px);
+        letter-spacing: 2px;
+        color: #ff3045;
+        margin: 12px 0;
+      }
+      h2 {
+        color: #ff3045;
+      }
+      p {
+        margin: 12px 0;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        padding: 12px;
+      }
+      a {
+        color: #ff6678;
+      }
+      nav a,
+      .button {
+        text-decoration: none;
+        padding: 9px 14px;
+        border-radius: 5px;
+      }
+      nav a[aria-current],
+      .button {
+        background: #a90020;
+        color: white;
+      }
+      a:hover {
+        color: white;
+      }
+      a:focus-visible {
+        outline: 2px solid white;
+        outline-offset: 3px;
+      }
+      .button {
+        display: inline-block;
+        margin: 4px 4px 4px 0;
+        border: 1px solid #ff3045;
+      }
+      .button:hover {
+        background: #d00028;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+        gap: 14px;
+      }
+      .grid section {
+        margin: 0;
+      }
+      img.preview {
+        width: 100%;
+        border-radius: 6px;
+      }
+      code,
+      pre {
+        background: #18060c;
+        border-radius: 4px;
+        padding: 3px;
+        overflow: auto;
+      }
+      pre {
+        padding: 12px;
+      }
+      footer {
+        color: #aaa;
+        text-align: center;
+        font-size: 14px;
+        margin: 24px 0;
+      }
+      small {
+        color: #bbb;
+      }
     </style>
-</head>
-
-<body onload="updateCopyrightYear()">
+  </head>
+  <body>
     <header>
-        <h1>Lande della Discordia</h1>
-        <p>Releases</p>
+      <img src="../awkglass/assets/rog-logo.png" alt="ROG logo" />
+      <h1>REPUBLIC OF GAMERS</h1>
+      <p>ASUS ROG Discord Theme · Black Carbon &amp; Crimson Neon</p>
     </header>
-
     <nav>
-        <a href="https://ungiglio.github.io/DiscordDiscordia">Home</a>
-        <a href="#" class="active">Download</a>
-        <a href="https://ungiglio.github.io/DiscordDiscordia/changelog">Changelog</a>
-        <a href="https://ungiglio.github.io/DiscordDiscordia/news">News</a>
-        <a href="https://github.com/ungiglio/DiscordDiscordia/wiki">Documentation</a>
-        <a href="https://github.com/ungiglio/DiscordDiscordia">GitHub</a>
+      <a href="../">Home</a
+      ><a href="../releases/" aria-current="page">Download</a
+      ><a href="../changelog/">Changelog</a
+      ><a href="https://github.com/lucan991/asusrogdiscord#readme"
+        >Documentation</a
+      ><a href="https://github.com/lucan991/asusrogdiscord">GitHub</a>
     </nav>
-
     <main>
-
-        <!--<section id="20250424" class="version-section">
-            <h2 class="version-title">Version 1.1.1 - April 24, 2025</h2>
-            <ul class="changelog-list">
-                <li><span class="changelog-type">Added:</span> Spoiler color customization and title customization</li>
-            </ul>
-            <a target="_blank" href="https://github.com/ungiglio/DiscordDiscordia/releases/v1.1.1"
-                class="button">Download [<small>v1.1.1</small>]</a>
-        </section>-->
-
-        <section id="20261014" class="version-section hw">
-            <h2 class="version-title">Version 26.1-halloween - October 14, 2026</h2>
-            <ul class="changelog-list">
-                <li><span class="changelog-type">Added:</span> Halloween-themed visuals and effects</li>
-            </ul>
-            <a target="_blank" href="https://github.com/ungiglio/DiscordDiscordia/releases/v26.1-halloween"
-                class="button">Download [<small>v26.1-halloween</small>]</a>
+      <section>
+        <h2>Current editions</h2>
+        <p>
+          Download the current files from the main branch. For tagged packages,
+          see
+          <a href="https://github.com/lucan991/asusrogdiscord/releases"
+            >GitHub Releases</a
+          >.
+        </p>
+      </section>
+      <div class="grid">
+        <section>
+          <h2>Vencord / BetterDiscord</h2>
+          <a
+            class="button"
+            href="https://raw.githubusercontent.com/lucan991/asusrogdiscord/main/vencord-betterdiscord/ASUS-ROG.theme.css"
+            >Download CSS</a
+          >
+          <p>Install the CSS through your client's themes folder.</p>
         </section>
-
-        <section id="20251219" class="version-section">
-            <h2 class="version-title">Version 25.1 - December 19, 2025 <i style="font-size:17px">[LATEST]</i></h2>
-            <ul class="changelog-list">
-                <li><span class="changelog-type">Changed:</span> Completely new file system and customizations options</li>
-            </ul>
-            <a target="_blank" href="https://github.com/ungiglio/DiscordDiscordia/releases/v25.1"
-                class="button">Download [<small>v25.1</small>]</a>
+        <section>
+          <h2>Phoenix / Sunbird</h2>
+          <a
+            class="button"
+            href="https://raw.githubusercontent.com/lucan991/asusrogdiscord/main/phoenix-sunbird/ASUS-ROG-Sunbird.theme.css"
+            >Download CSS</a
+          ><a
+            class="button"
+            href="https://raw.githubusercontent.com/lucan991/asusrogdiscord/main/phoenix-sunbird/assets/rog-wallpaper.jpg"
+            >Download wallpaper</a
+          >
+          <p>
+            Enable the Shader Background plugin and native desktop themes in
+            Sunbird. Place both files in the themes folder, preserving this
+            layout:
+          </p>
+          <pre>
+themes/
+├── ASUS-ROG-Sunbird.theme.css
+└── assets/
+    └── rog-wallpaper.jpg</pre
+          >
+          <p>
+            Linux: <code>~/.local/share/discord-phoenix/sunbird/themes/</code>
+          </p>
+          <p>
+            Enable the theme in Sunbird → Themes. Tested on CachyOS with Sunbird
+            v0.8.3.
+          </p>
         </section>
-
-        <section id="20250704" class="version-section">
-            <h2 class="version-title">Version 1.1.2 - July 4, 2025 <i style="font-size:17px"></i></h2>
-            <ul class="changelog-list">
-                <li><span class="changelog-type">Added:</span> Spoiler color customization and title customization</li>
-            </ul>
-            <a target="_blank" href="https://github.com/ungiglio/DiscordDiscordia/releases/v1.1.2"
-                class="button">Download [<small>v1.1.2</small>]</a>
-        </section>
-
-        <button class="collapsible">Outdated versions</button>
-        <div class="content">
-            <!-- Collapsible contents -->
-            <section id="20250424" class="version-section discontinued">
-            <h2 class="version-title">[OUTDATED] Version 1.1.1 - April 24, 2025</h2>
-            <ul class="changelog-list">
-                <li><span class="changelog-type">Added:</span> Spoiler color customization and title customization</li>
-            </ul>
-            <a target="_blank" href="https://github.com/ungiglio/DiscordDiscordia/releases/v1.1.1"
-                class="discontinuedbutton">Download [<small>v1.1.1</small>]</a>
-        </section>
-
-             <section id="20250331bl" class="version-section discontinued">
-            <h2 class="version-title">[OUTDATED] Version 1.1.1 backgroundless - March 31, 2025</h2>
-            <ul class="changelog-list">
-                <li><span class="changelog-type">New:</span> Backgroundless edition!</li>
-            </ul>
-            <a target="_blank" href="https://github.com/ungiglio/DiscordDiscordia/releases/v1.1.1-bl"
-                class="discontinuedbutton">Download [<small>backgroundless v1.1.1</small>]</a>
-        </section>
-
-        <section id="20250326" class="version-section discontinued">
-            <h2 class="version-title">[OUTDATED] Version 1.1.0 - March 26, 2025</h2>
-            <ul class="changelog-list">
-                <li><span class="changelog-type">New:</span> Discord UI Refresh update</li>
-            </ul>
-            <a target="_blank" href="https://github.com/ungiglio/DiscordDiscordia/releases/v1.1.0"
-                class="discontinuedbutton">Download [<small>v1.1.0</small>]</a>
-        </section>
-            <section id="20250308" class="version-section discontinued">
-                <h2 class="version-title">[OUTDATED] Version 1.0.9 - March 08, 2025</h2>
-                <ul class="changelog-list">
-                    <li><span class="changelog-type">Added:</span> macOS dots customization <a
-                            href="https://github.com/ungiglio/DiscordDiscordia/discussions/78">#78</a></li>
-                </ul>
-                <a target="_blank" href="https://github.com/ungiglio/DiscordDiscordia/releases/v1.0.9"
-                    class="discontinuedbutton">Download [<small>v1.0.9</small>]</a>
-            </section>
-    
-            <section id="20250130awkglass" class="version-section discontinued">
-                <h2 class="version-title">[OUTDATED] Version 1.0.8 awkglass - January 30, 2025</h2>
-                <ul class="changelog-list">
-                    <li><span class="changelog-type">Added:</span> app blur customization and discord logo customization <a
-                            href="https://github.com/ungiglio/DiscordDiscordia/discussions/75">#75</a></li>
-                </ul>
-                <a target="_blank" href="https://github.com/ungiglio/DiscordDiscordia/releases/v1.0.8-awkglass"
-                    class="discontinuedbutton">Download [awkglass <small>v1.0.8</small>]</a>
-            </section>
-
-            <section id="20250126awkglass" class="version-section discontinued">
-                <h2 class="version-title">[OUTDATED] Version 1.0.7 awkglass - January 26, 2025</h2>
-                <ul class="changelog-list">
-                    <li><span class="changelog-type">Added:</span> Colored mentions based on role color (credits to <a
-                            href="https://github.com/davart154">davart154</a>)</li>
-                </ul>
-                <a target="_blank" href="https://github.com/ungiglio/DiscordDiscordia/releases/v1.0.7-awkglass"
-                    class="discontinuedbutton">Download [awkglass <small>v1.0.7</small>]</a>
-            </section>
-
-            <section id="20250118awkglass" class="version-section discontinued">
-                <h2 class="version-title">[OUTDATED] Version 1.0.6 awkglass - January 18, 2025</h2>
-                <ul class="changelog-list">
-                    <li><span class="changelog-type">Fixed:</span> <a
-                            href="https://github.com/ungiglio/DiscordDiscordia/discussions/45">#45</a></li>
-                </ul>
-                <a target="_blank" href="https://github.com/ungiglio/DiscordDiscordia/releases/v1.0.6-awkglass"
-                    class="discontinuedbutton">Download [awkglass <small>v1.0.6</small>]</a>
-            </section>
-
-            <section id="20250103awkglass" class="version-section discontinued">
-                <h2 class="version-title">[OUTDATED] Version 1.0.5 awkglass - January 03, 2025</h2>
-                <ul class="changelog-list">
-                    <li><span class="changelog-type">Added:</span> Option to disable the servers bar at the top of the
-                        screen</li>
-                </ul>
-                <a target="_blank" href="https://github.com/ungiglio/DiscordDiscordia/releases/v1.0.5-awkglass"
-                    class="discontinuedbutton">Download [awkglass <small>v1.0.5</small>]</a>
-            </section>
-
-            <section id="20241229awkglass" class="version-section discontinued">
-                <h2 class="version-title">[OUTDATED] Version 1.0.4 awkglass - December 29, 2024</h2>
-                <ul class="changelog-list">
-                    <li><span class="changelog-type">Added:</span> Font customization</li>
-                </ul>
-                <a target="_blank" href="https://github.com/ungiglio/DiscordDiscordia/releases/v1.0.4-awkglass"
-                    class="discontinuedbutton">Download [awkglass <small>v1.0.4</small>]</a>
-            </section>
-
-            <section id="20241028awkglass" class="version-section discontinued">
-                <h2 class="version-title">[OUTDATED] Version 1.0.3 awkglass - October 28, 2024</h2>
-                <ul class="changelog-list">
-                    <li><span class="changelog-type">Improved:</span> Possibility to customize more options</li>
-                </ul>
-                <a target="_blank" href="https://github.com/ungiglio/DiscordDiscordia/releases/v1.0.3-awkglass"
-                    class="discontinuedbutton">Download [awkglass <small>v1.0.3</small>]</a>
-            </section>
-
-            <section id="20241013awkglass" class="version-section discontinued">
-                <h2 class="version-title">[OUTDATED] Version 1.0.2-beta.awkglass - October 13, 2024</h2>
-                <ul class="changelog-list">
-                    <li><span class="changelog-type">Added:</span> Possibility to customize more options</li>
-                    <li><span class="changelog-type">Improved:</span> Color optimization</li>
-                    <li><span class="changelog-type">Fixed:</span> Forum channel container</li>
-                    <li><span class="changelog-type">Note:</span> This is a <warningtext>stable</warningtext> release of
-                        beta awkglass</li>
-                </ul>
-                <a target="_blank" href="https://github.com/ungiglio/DiscordDiscordia/releases/v1.0.2-beta.awkglass"
-                    class="discontinuedbutton">Download [awkglass stable <small>v1.0.2</small>]</a>
-            </section>
-
-            <section class="version-section discontinued">
-                <h2 class="version-title">[DISCONTINUED] Version 1.0.0-beta.durple - October 7, 2024</h2>
-                <ul class="changelog-list">
-                    <li><span class="changelog-type">Added:</span> DarkPurple background to user GUI</li>
-                    <li><span class="changelog-type">Caution:</span> This beta it's stable but some visual glitches may
-                        happens <warningtext>[enable/install at your own risk]</warningtext>
-                    </li>
-                </ul>
-                <a target="_blank" href="https://github.com/ungiglio/DiscordDiscordia/releases/v1.0.0-beta.durple"
-                    class="discontinuedbutton">Download [durple version]</a>
-            </section>
-
-            <section class="version-section discontinued">
-                <h2 class="version-title">[OUTDATED] Version 1.0.7 - September 28, 2024</h2>
-                <ul class="changelog-list">
-                    <li><span class="changelog-type">Added:</span> Possibility to change '--status-danger' property
-                        color</li>
-                    <li><span class="changelog-type">Improved:</span> VC activities re-style</li>
-                </ul>
-                <a target="_blank" href="https://github.com/ungiglio/DiscordDiscordia/releases/v1.0.7"
-                    class="discontinuedbutton">Download [v1.0.7]</a>
-            </section>
-
-            <section class="version-section discontinued">
-                <h2 class="version-title">[OUTDATED] Version 1.0.1-beta.awkglass - October 11, 2024</h2>
-                <ul class="changelog-list">
-                    <li><span class="changelog-type">Fixed:</span> <a style="color: #00A6F6;"
-                            href="https://ungiglio.github.io/DiscordDiscordia/changelog/#20241011awkglass">click
-                            here</a></li>
-                    <li><span class="changelog-type">Caution:</span> This beta shouldn't be instable but may cause some
-                        visual glitches <warningtext>[enable/install at your own risk]</warningtext>
-                    </li>
-                </ul>
-                <a target="_blank" href="https://github.com/ungiglio/DiscordDiscordia/releases/v1.0.1-beta.awkglass"
-                    class="discontinuedbutton">Download [awkglass version]</a>
-            </section>
-
-            <section class="version-section discontinued">
-                <h2 class="version-title">[OUTDATED] Version 1.0.0-beta.awkglass - October 7, 2024</h2>
-                <ul class="changelog-list">
-                    <li><span class="changelog-type">Added:</span> Transparent window</li>
-                    <li><span class="changelog-type">Fixed:</span> Color issues</li>
-                    <li><span class="changelog-type">Caution:</span> This beta it's instable and may cause some visual
-                        glitches <warningtext>[enable/install at your own risk]</warningtext>
-                    </li>
-                </ul>
-                <a target="_blank" href="https://github.com/ungiglio/DiscordDiscordia/releases/v1.0.0-beta.awkglass"
-                    class="discontinuedbutton">Download [awkglass version]</a>
-            </section>
-
-            <section class="version-section discontinued">
-                <h2 class="version-title">[OUTDATED] Version 1.0.6 - September 13, 2024</h2>
-                <ul class="changelog-list">
-                    <li><span class="changelog-type">Improved:</span> Better contrast for reactions number color + beta
-                        version available from source code</li>
-                    <li><span class="changelog-type">Fixed:</span> Issue with info panel and activity panel</li>
-                </ul>
-                <a target="_blank" href="https://github.com/ungiglio/DiscordDiscordia/releases/v1.0.6"
-                    class="discontinuedbutton">Download [v1.0.6]</a>
-            </section>
-
-            <section class="version-section discontinued">
-                <h2 class="version-title">[DISCONTINUED] Version 1.0.0-beta.absolute - September 13, 2024</h2>
-                <ul class="changelog-list">
-                    <li><span class="changelog-type">Added:</span> Experimental infoArea: userinfo, activity and <a
-                            style="color: #00A6F6;" href="https://vencord.dev/plugins/SpotifyControls">spotify
-                            control</a> panels</li>
-                    <li><span class="changelog-type">Changed:</span> Adjusted backgruond colors for an high contrast
-                    </li>
-                    <li><span class="changelog-type">Fixed:</span> Minor visual glitches in member list</li>
-                    <li><span class="changelog-type">Caution:</span> Experimental infoArea it's instable and may cause
-                        some visual glitches <warningtext>[enable/install at your own risk]</warningtext>
-                    </li>
-                </ul>
-                <a target="_blank" href="https://github.com/ungiglio/DiscordDiscordia/releases/v2.0.0-beta.1"
-                    class="discontinuedbutton">Download [absolute version]</a>
-            </section>
-
-            <section class="version-section discontinued">
-                <h2 class="version-title">[OUTDATED] Version 1.0.5 - September 10, 2024</h2>
-                <ul class="changelog-list">
-                    <li><span class="changelog-type">Added:</span> <a style="color: #00A6F6;"
-                            href="https://github.com/ungiglio/DiscordDiscordia/commits/v1.0.5">Everything</a></li>
-                </ul>
-                <a target="_blank" href="https://github.com/ungiglio/DiscordDiscordia/releases/v1.0.5"
-                    class="discontinuedbutton">Download [v1.0.5]</a>
-            </section>
-
-        </div>
-
+      </div>
+      <section>
+        <h2>Earlier versions</h2>
+        <p>
+          <a href="https://github.com/lucan991/asusrogdiscord/releases"
+            >ASUS ROG release archive</a
+          >
+        </p>
+        <p>
+          <a href="https://github.com/ungiglio/DiscordDiscordia/releases"
+            >Original Discordia / Awkglass releases</a
+          >
+          (upstream project, not ASUS ROG editions).
+        </p>
+      </section>
     </main>
-
     <footer>
-        <p>&copy; 202X ungiglio. All rights reserved.</p>
+      Theme by lucan991 · Based on
+      <a href="https://github.com/ungiglio/DiscordDiscordia"
+        >Awkglass by ungiglio</a
+      ><br />Unofficial fan-made theme. Not affiliated with ASUS or Discord.
     </footer>
-
-    <script>
-        function updateCopyrightYear(selector = 'footer p') {
-            const yearElement = document.querySelector(selector);
-            if (yearElement) {
-                const currentYear = new Date().getFullYear();
-                yearElement.innerHTML = `&copy; ${currentYear} ungiglio. All rights reserved.`;
-            }
-        }
-    </script>
-
-    <script>
-        var coll = document.getElementsByClassName("collapsible");
-        var i;
-
-        for (i = 0; i < coll.length; i++) {
-            coll[i].addEventListener("click", function () {
-                this.classList.toggle("activec");
-                var content = this.nextElementSibling;
-                if (content.style.maxHeight) {
-                    content.style.maxHeight = null;
-                } else {
-                    content.style.maxHeight = content.scrollHeight + "px";
-                }
-            });
-        }
-    </script>
-
-</body>
-
+  </body>
 </html>

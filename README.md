@@ -46,6 +46,8 @@ https://lucan991.github.io/asusrogdiscord/vencord-betterdiscord/ASUS-ROG.theme.c
 
 ## Phoenix / Sunbird Edition
 
+![ASUS ROG - Phoenix / Sunbird Preview](https://i.imgur.com/BpBm0af.png)
+
 A native adaptation of the ASUS ROG theme, designed for the Phoenix renderer and Sunbird's native theming system.
 
 ### Features
